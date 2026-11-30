@@ -1,5 +1,4 @@
 #pragma once
-#include <stdexcept>
 #include "windows.hpp"
 #include <cmath>
 namespace m_s{

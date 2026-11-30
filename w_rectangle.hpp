@@ -1,6 +1,4 @@
 #pragma once
-#include <stdexcept>
-#include <cmath>
 #include "windows.hpp"
 namespace m_s{
 
@@ -16,12 +14,8 @@ class W_rectangle : public Windows<T>{
     }
 
     void w() override{
-        for(int n=0; n<N; n++){
-            if(abs(n-(N-1)/2.0)<=N/2){
-                w_coeffs[n]=1;
-            }
-            else{
-                w_coeffs[n]=0;
+        for(int n=0; n<this->N; n++){
+                this->w_coeffs[n]=1;
             }
         }
     }
