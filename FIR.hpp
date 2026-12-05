@@ -3,20 +3,14 @@
 
 namespace m_S{
 
-template <typename T>
 /*******************************************//**
 * \brief class made for building FIR type filters, inherits from general_filter
 ***********************************************/
+template <typename T>
 class FIR_filter : public general_filter{
     public:
-
-    /*******************************************//**
-    * \param fg represents cutoff-freaquency
-    * \param order represents order of the filter
-    * \param h represents the coefficients of the filter
-    ***********************************************/
-    int order;
-    T fg;
-    std::vector<T> h;
+    int order; /**< order of the filter */
+    T fg; /**< cutoff-freaquency */
+    std::vector<T> h; /**< filter's coefficients vector */
 };
 }

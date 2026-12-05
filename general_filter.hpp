@@ -8,13 +8,8 @@ template<typename T>
 
 class GeneralFilter{
     public:
-    
-        /*******************************************//**
-        * \param x represents input
-        * \param y represents output
-        ***********************************************/
-        std::vector<T> x;
-        std::vector<T> y;
+        std::vector<T> x; /**< input vector */
+        std::vector<T> y; /**< output vector */
 
         /*******************************************//**
         *\brief virtual, basic constructor
