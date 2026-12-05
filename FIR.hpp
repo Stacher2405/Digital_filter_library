@@ -3,7 +3,7 @@
 #include "general_filter.hpp"
 #include <stdexcept>
 #include <cmath>
-#include <windows.hpp>
+#include "windows.hpp"
 
 namespace m_s{
 
@@ -102,6 +102,9 @@ class FIR : public General_filter<T>{
         if(m<=0){
             throw std::invalid_argument("order must be positive!");
         }
+        if(isLowPass == false && m%2!=0){
+            throw std::invalid_argument("High-pass FIR filer must have an even order!");
+        }
         order = m;
         calc_coeffs();
     }
@@ -110,7 +113,7 @@ class FIR : public General_filter<T>{
     * \brief setter for the kind of FIR filter (true - LowPass, flase - HighPass)
     ***********************************************/
     void setIsLowPass(bool pass){
-        if(!pass && m%2!=0){
+        if(!pass && order%2!=0){
             throw std::invalid_argument("High-pass FIR filer must have an even order!");
         }
         isLowPass = pass;
@@ -123,15 +126,15 @@ class FIR : public General_filter<T>{
     * \brief every coefficient is calculated in for loop
     ***********************************************/
     void calc_coeffs(){
-        if(f<=0 || f>=0.5){
+        if(fn<=0 || fn>=0.5){
             throw std::out_of_range("normalised frequency must be between 0 and 0.5!");
         }
-        else if(m<=0){
+        else if(order<=0){
             throw std::invalid_argument("order must be positive!");
         }
         h.resize(order +1);
         const double pi = std::acos(-1.0);
-        float M = double(order)/2;
+        double M = double(order)/2.0;
         if(isLowPass){
             for(int n=0; n<=order; n++){
                 double m = n - M;
@@ -157,10 +160,17 @@ class FIR : public General_filter<T>{
     }
 
     /*******************************************//**
+    *  \brief method used for applying the window to a filter
+    ***********************************************/
+    void applyWindow(const Windows<T>& window){
+        h = window*h;
+    }
+
+    /*******************************************//**
     *  \brief operator for checking what coefficient is at each index
     ***********************************************/
     T operator[](int index) const{
-        if(index<0 || index>order+1){
+        if(index<0 || index>order){
             throw std::out_of_range("Index out of range!");
         }
         return h[index];
@@ -177,11 +187,34 @@ class FIR : public General_filter<T>{
     *  \brief operator for checking if h vectors are unequal
     ***********************************************/
     bool operator!=(const FIR<T>& other) const{
-        return order!=other.order || order!=other.order;
+        return order!=other.order || h!=other.h;
     }
 
-    void filter() override{
+    /*******************************************//**
+    *  \brief filtering function
+    *  \brief it takes the input from parent class
+    *  \brief it checks if the input and h vectors are not empty
+    ***********************************************/
+    std::vector<T> filter(const std::vector<T>& other) override{
+        if(other.empty()){
+            throw std::invalid_argument("Input vector must not be empty!");
+        }
 
+        if(h.empty()){
+            throw std::invalid_argument("Coefficients vector must not be empty!");
+        }
+
+        this->input = other;
+        this->output.assign(this->input.size() + order, T(0));
+
+        for(int n = 0; n<this->output.size(); n++){
+            for(int t = 0; t<this->input.size(); t++){
+                if(n-t>=0 && n-t<=order){
+                    this->output[n] += this->input[t]*h[n-t];
+                }
+            }
+        }
+        return this ->output;
     }
 };
 }

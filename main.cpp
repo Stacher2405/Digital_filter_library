@@ -1,11 +1,11 @@
-#include "FIR.hpp"
+#include <iostream>
+#include <vector>
+#include <cmath>
+#include <algorithm>
+#include <iomanip>
 #include "general_filter.hpp"
-#include "w_blackman.hpp"
-#include "w_hamming.hpp"
-#include "w_hanning.hpp"
-#include "w_rectangle.hpp"
+#include "FIR.hpp"
 #include "windows.hpp"
+#include "w_hamming.hpp"
 
-int main(){
-    int i = 1;
-}
+
