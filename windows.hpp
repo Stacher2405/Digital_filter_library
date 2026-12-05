@@ -99,7 +99,10 @@ class Windows{
             throw std::invalid_argument("The size of a window must be the same as size of the signal vector!");
         }
 
-        std::vector<T> win_out (N);
+    /*******************************************//**
+    *  \brief method for multiplying window and filter coefficients
+    ***********************************************/
+    std::vector<T> win_out (N);
         for(int n=0; n<N; n++){
             win_out[n] = w_coeffs[n]*other[n];
         }

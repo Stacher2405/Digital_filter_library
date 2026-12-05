@@ -19,17 +19,41 @@ class General_filter{
     /*******************************************//**
     *\brief basic constructor
     ***********************************************/
-    General_Filter() : input(0), output(0){};
+    General_filter() : input(0), output(0){}
 
     /*******************************************//**
     *\brief parametrised constructor
     ***********************************************/
-    General_Filter(std::vector<T> x, std::vector<T> y) : input(x), output(y){};
+    General_filter(const std::vector<T>& x, const std::vector<T>& y) : input(x), output(y){}
+    
+    /*******************************************//**
+    *\brief getter for input
+    ***********************************************/
+    const std::vector<T>& getInput() const{
+        return input;
+    }
+
+    /*******************************************//**
+    *\brief getter for output
+    ***********************************************/
+    const std::vector<T>& getOutput() const{
+        return output;
+    }
+
+    /*******************************************//**
+    *\brief setter for input, that checks if the vector is empty
+    ***********************************************/
+    void setInput(const std::vector<T>& x){
+        if(x.empty()){
+            throw std::invalid_argument("Input vector must not be empty!");
+        }
+        input = x;
+    }
 
     /*******************************************//**
     *\brief reset function, fills all samples vectors with zeroses
     ***********************************************/
-    void reset(x,y){
+    void reset(){
         std::fill(input.begin(), input.end(), 0);
         std::fill(output.begin(), output.end(), 0);
     }
@@ -37,8 +61,18 @@ class General_filter{
     /*******************************************//**
     *\brief virtual destructor
     ***********************************************/
-    virtual ~GeneralFilter() {};
+    virtual ~General_filter() {};
 
-    virtual void h() = 0;
+    /*******************************************//**
+    *\brief virtual filter function
+    ***********************************************/
+    virtual std::vector<T> filter(const std::vector<T>& other) = 0;
+
+    /*******************************************//**
+    *\brief operator that treats filter like a function h(x)
+    ***********************************************/
+    std::vector<T> operator()(const std::vector<T>& other){
+        return filter(other);
+    }
 };
 }
