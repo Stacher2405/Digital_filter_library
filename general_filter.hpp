@@ -1,11 +1,11 @@
 #include <vector>
 namespace ms{
 
-    /*******************************************//**
- *  \brief class representing basic functions of a digital filter
- *  \param T represents the type of samples
- ***********************************************/
+/*******************************************//**
+*  \brief class representing basic functions of a digital filter
+***********************************************/
 template<typename T>
+
 class GeneralFilter{
     public:
     
@@ -22,7 +22,7 @@ class GeneralFilter{
         virtual T General_Filter()=0;
 
         /*******************************************//**
-        *\brief reset function
+        *\brief reset function, fills all samples vectors with zeroses
         ***********************************************/
         void reset(x,y){
             in.fill(0);
