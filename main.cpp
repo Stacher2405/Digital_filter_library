@@ -7,5 +7,3 @@
 #include "FIR.hpp"
 #include "windows.hpp"
 #include "w_hamming.hpp"
-
-
