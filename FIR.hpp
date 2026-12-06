@@ -84,6 +84,10 @@ class FIR : public General_filter<T>{
         return isLowPass;
     }
 
+    std::vector<T> getCoeffs() const{
+        return h;
+    }
+
     /*******************************************//**
     * \brief setter for the normalised frequency
     ***********************************************/
@@ -96,7 +100,7 @@ class FIR : public General_filter<T>{
     }
 
     /*******************************************//**
-    * \brief getter for the order
+    * \brief setter for the order
     ***********************************************/
     void setOrder(int m){
         if(m<=0){

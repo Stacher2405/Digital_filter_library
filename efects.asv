@@ -1,0 +1,26 @@
+x = [0.0000,  0.8968, -0.3633,  1.7601,  0.3633,  1.0000,  1.5388, -0.1420,  1.5388, -0.2788,
+    0.0000,  0.2788, -1.5388,  0.1420, -1.5388, -1.0000, -0.3633, -1.7601,  0.3633, -0.8968,
+    0.0000,  0.8968, -0.3633,  1.7601,  0.3633,  1.0000,  1.5388, -0.1420,  1.5388, -0.2788,
+    0.0000,  0.2788, -1.5388,  0.1420, -1.5388, -1.0000, -0.3633, -1.7601,  0.3633, -0.8968];
+y = [-0.0432472, 0.031183, -3.11854e-17, -0.0467745, 0.10091, -0.151365, 0.187098, 0.8, 0.187098, -0.151365, 0.10091, -0.0467745, -3.11854e-17, 0.031183, -0.0432472];
+n2 = 0:length(y)-1;
+n1 = 0:length(x)-1;
+
+% Wariant 1: dyskretne szpilki (najlepsze dla odpowiedzi impulsowej i małego N)
+% stem(n, y, 'filled');
+
+% Wariant 2: linia ciągła (najlepsze dla przebiegów czasowych rzędu kilkuset próbek)
+
+f2 = figure;
+plot(n2, y, 'LineWidth', 1.2);
+xlabel('Numer próbki n');
+ylabel('Amplituda');
+title('Przebieg próbek sygnału');
+grid on;
+
+f1 = figure;
+plot(n1, x, 'LineWidth', 1.2);
+xlabel('Numer próbki n');
+ylabel('Amplituda');
+title('Przebieg próbek sygnału');
+grid on;
